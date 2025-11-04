@@ -1,0 +1,8 @@
+// Dangerous: builds SQL by concatenating user input
+public User findUser(Connection conn, String username) throws SQLException {
+    String sql = "SELECT id, name FROM users WHERE username = '" + username + "'";
+    Statement stmt = conn.createStatement();
+    ResultSet rs = stmt.executeQuery(sql);
+    // ... read result ...
+    return user;
+}
